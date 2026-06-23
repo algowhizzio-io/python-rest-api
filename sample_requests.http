@@ -1,0 +1,70 @@
+### Health check
+GET http://127.0.0.1:8000/health
+
+
+### Get all students
+GET http://127.0.0.1:8000/students
+
+
+### Get students by course query parameter
+GET http://127.0.0.1:8000/students?course=Python
+
+
+### Get active students query parameter
+GET http://127.0.0.1:8000/students?is_active=true
+
+
+### Get one student by path parameter
+GET http://127.0.0.1:8000/students/1
+
+
+### Create a student
+POST http://127.0.0.1:8000/students
+Content-Type: application/json
+
+{
+  "name": "Meera Nair",
+  "email": "meera@example.com",
+  "age": 19,
+  "course": "Python",
+  "is_active": true
+}
+
+
+### Replace a full student record
+PUT http://127.0.0.1:8000/students/1
+Content-Type: application/json
+
+{
+  "name": "Asha Kumar",
+  "email": "asha.kumar@example.com",
+  "age": 21,
+  "course": "FastAPI",
+  "is_active": true
+}
+
+
+### Update only one or two student fields
+PATCH http://127.0.0.1:8000/students/1
+Content-Type: application/json
+
+{
+  "course": "Data Science",
+  "is_active": false
+}
+
+
+### Delete a student
+DELETE http://127.0.0.1:8000/students/2
+
+
+### Try a validation error: age is too low and email is invalid
+POST http://127.0.0.1:8000/students
+Content-Type: application/json
+
+{
+  "name": "Test Student",
+  "email": "not-an-email",
+  "age": 3,
+  "course": "Python"
+}
